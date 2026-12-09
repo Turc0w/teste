@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comércio Medieval</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen overflow-hidden bg-gradient-to-b from-stone-900 via-stone-800 to-stone-900 text-amber-100 font-sans flex flex-col p-4">
+
+  <header class="flex flex-wrap items-center justify-between gap-3 mb-3 shrink-0">
+    <h1 class="text-2xl font-bold text-amber-300 drop-shadow-lg">🏰 Comércio Medieval</h1>
+    <div class="flex gap-3 items-center">
+      <div class="flex gap-4 px-4 py-2 bg-stone-800/80 border border-amber-900/50 rounded-lg shadow-lg text-sm">
+        <span>💰 Ouro: <b id="ouro" class="text-amber-300">100</b></span>
+        <span>📦 Carga: <b id="carga" class="text-amber-300">0</b>/<b id="cargaMax" class="text-amber-300">20</b></span>
+        <span>⚡ Energia: <b id="energia" class="text-cyan-300">100</b>/<b class="text-cyan-300">100</b></span>
+        <span>📅 Dia: <b id="dia" class="text-amber-300">1</b></span>
+      </div>
+      <button onclick="novoMapa()"
+        class="bg-indigo-700 hover:bg-indigo-600 text-white text-sm font-bold px-4 py-2 rounded-lg shadow-lg transition">
+        🔄 Novo Mapa
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 flex gap-4 min-h-0">
+    <div class="flex-1 flex items-center justify-center min-w-0">
+      <canvas id="mapa" width="800" height="500"
+        class="border-2 border-amber-900/60 rounded-lg shadow-2xl cursor-pointer max-w-full max-h-full"></canvas>
+    </div>
+    <aside class="w-96 shrink-0 flex flex-col gap-3 min-h-0">
+      <section id="mercado" class="flex-1 bg-stone-800/90 border border-amber-900/60 rounded-lg shadow-xl p-4 overflow-y-auto"></section>
+      <section id="inventario" class="h-64 shrink-0 bg-stone-800/90 border border-amber-900/60 rounded-lg shadow-xl p-4 overflow-y-auto"></section>
+    </aside>
+  </main>
+
+  <!-- Modal de evento aleatório -->
+  <div id="modal-evento" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-stone-800 border-2 border-amber-700/80 rounded-xl shadow-2xl max-w-md w-full p-6">
+      <h2 id="modal-titulo" class="text-2xl font-bold text-amber-300 mb-3"></h2>
+      <p id="modal-descricao" class="text-amber-100 mb-4 leading-relaxed"></p>
+      <ul id="modal-efeitos" class="text-sm text-stone-300 space-y-1 mb-5"></ul>
+      <button type="button" onclick="fecharModal()"
+        class="w-full bg-amber-700 hover:bg-amber-600 text-white font-bold py-2 rounded-lg transition">
+        OK
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal de Combate -->
+  <div id="modal-combate" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-stone-900 border-2 border-red-700/80 rounded-xl shadow-2xl max-w-md w-full p-6 text-center">
+      <h2 class="text-3xl font-bold text-red-400 mb-2">⚔️ Emboscada!</h2>
+      <p class="text-amber-100 mb-6">Um grupo de bandidos bloqueia o caminho!</p>
+      
+      <div class="flex gap-3 justify-center mb-6">
+        <button onclick="resolverCombate('lutar')" class="flex-1 bg-red-700 hover:bg-red-600 text-white font-bold py-3 rounded-lg transition">⚔️ Lutar</button>
+        <button onclick="resolverCombate('subornar')" class="flex-1 bg-yellow-700 hover:bg-yellow-600 text-white font-bold py-3 rounded-lg transition">💰 Subornar</button>
+        <button onclick="resolverCombate('fugir')" class="flex-1 bg-stone-600 hover:bg-stone-500 text-white font-bold py-3 rounded-lg transition">🏃 Fugir</button>
+      </div>
+      <p id="combate-aviso" class="text-sm text-stone-400 h-5"></p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

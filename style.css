@@ -1,0 +1,7 @@
+canvas {
+  image-rendering: crisp-edges;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
